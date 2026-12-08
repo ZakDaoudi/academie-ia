@@ -10,7 +10,8 @@
 Non conservés : questions posées au tuteur, demandes rédigées dans l'atelier, adresse IP
 (utilisée uniquement en mémoire pour la limite de débit), nom, e-mail.
 
-- Les textes saisis sont transmis à Azure OpenAI pour produire la réponse, sauf
+- Les textes saisis sont transmis à Azure OpenAI (ressource en Suède, déploiement « Global
+  Standard » : le traitement peut avoir lieu hors de l'UE) pour produire la réponse, sauf
   s'ils contiennent une donnée personnelle détectée : ils sont alors bloqués avant envoi.
 - L'apprenant peut effacer son identifiant depuis la page « À propos » ; ses résultats deviennent
   alors anonymes et sont supprimés au terme de la durée de conservation.
