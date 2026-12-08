@@ -1,0 +1,233 @@
+# Banque de questions validée (déterministe : aucun appel au modèle de langage).
+# answer = index (0..3) de la bonne réponse ; section = titre de la section du module qui
+# justifie la réponse (vérifié par les tests).
+m1:
+  - q: Sur quel principe repose un grand modèle de langage ?
+    choices:
+      - Il interroge une base de faits vérifiés
+      - Il prédit la suite la plus probable d'un texte, token après token
+      - Il recopie des passages de pages web
+      - Il applique des règles écrites par des experts
+    answer: 1
+    explanation: Le modèle calcule la probabilité du token suivant et répète l'opération ; il reproduit des régularités apprises, sans base de faits.
+    section: Ce qu'est (et n'est pas) un grand modèle de langage
+  - q: Qu'appelle-t-on une « hallucination » ?
+    choices:
+      - Une réponse plausible mais fausse, inventée par le modèle
+      - Une panne du service
+      - Un refus de répondre
+      - Une réponse trop longue
+    answer: 0
+    explanation: Le modèle produit le texte le plus plausible et peut inventer avec aplomb un chiffre, une source ou une référence.
+    section: "Les limites : hallucinations, biais et date de connaissance"
+  - q: Quelle tâche se prête le mieux à l'IA générative ?
+    choices:
+      - Décider seul de l'attribution d'une prime
+      - Calculer une paie exacte sans contrôle
+      - Produire le premier jet d'un compte rendu que vous relirez
+      - Fournir un chiffre réglementaire sans source
+    answer: 2
+    explanation: L'IA générative excelle sur les premiers jets vérifiables ; l'humain reste responsable du résultat.
+    section: "Les forces : là où l'IA générative fait gagner du temps"
+  - q: Que fait un système de type RAG ?
+    choices:
+      - Il réentraîne le modèle chaque nuit
+      - Il cherche des passages dans une base documentaire puis fait répondre le modèle à partir de ces passages, en les citant
+      - Il traduit automatiquement les documents
+      - Il remplace la recherche web
+    answer: 1
+    explanation: Le RAG ajoute une étape de recherche documentaire et demande au modèle de s'appuyer sur les passages trouvés.
+    section: "Assistants, RAG et agents : trois façons d'utiliser un LLM"
+  - q: Pourquoi un modèle peut-il ignorer un événement récent ?
+    choices:
+      - Parce qu'il est en panne
+      - Parce qu'il n'apprend rien après la fin de son entraînement, sauf accès à une recherche ou à des documents
+      - Parce que les événements récents sont censurés
+      - Parce qu'il refuse l'actualité
+    answer: 1
+    explanation: C'est la date de connaissance du modèle ; il faut lui fournir l'information ou un accès à une recherche.
+    section: "Les limites : hallucinations, biais et date de connaissance"
+m2:
+  - q: Quel élément manque dans « Fais-moi un mail pour le client » ?
+    choices:
+      - Rien, la demande est complète
+      - Le contexte, la tâche précise, les contraintes et le format
+      - Une formule de politesse
+      - Un mot de passe
+    answer: 1
+    explanation: Sans contexte ni contraintes, le modèle doit deviner et produit un texte générique.
+    section: Les cinq ingrédients d'une bonne demande
+  - q: Quelle consigne réduit le plus les inventions quand on fournit un document ?
+    choices:
+      - « Sois créatif »
+      - « Réponds uniquement à partir du texte fourni ; si l'information n'y figure pas, dis-le »
+      - « Réponds en anglais »
+      - « Fais une réponse longue »
+    answer: 1
+    explanation: Autoriser le modèle à dire « je ne sais pas » et le limiter au document réduit fortement les hallucinations.
+    section: Donner des exemples et des documents de référence
+  - q: Que faire si le premier résultat ne convient pas ?
+    choices:
+      - Abandonner l'outil
+      - Recommencer à chaque fois une nouvelle conversation identique
+      - Affiner dans la conversation (plus court, autre ton, variantes) ou découper la tâche
+      - Accepter le résultat tel quel
+    answer: 2
+    explanation: La conversation est un outil de travail ; itérer et découper donnent de meilleurs résultats.
+    section: "Itérer : la conversation est un outil de travail"
+  - q: À quoi servent les exemples dans une demande ?
+    choices:
+      - À montrer la structure et le ton attendus
+      - À rendre la demande plus longue
+      - À tester la vitesse du modèle
+      - À rien, le modèle les ignore
+    answer: 0
+    explanation: Un ou deux exemples (demande « few-shot ») aident le modèle à reproduire le style voulu.
+    section: Donner des exemples et des documents de référence
+  - q: Qui est responsable du texte envoyé à un client après usage de l'IA ?
+    choices:
+      - L'éditeur de l'outil
+      - Le modèle
+      - La personne qui l'envoie, après relecture
+      - Personne
+    answer: 2
+    explanation: Vous signez le résultat, pas l'IA ; d'où la vérification systématique des faits, chiffres et références.
+    section: Faire vérifier et se relire
+m3:
+  - q: Lequel de ces contenus peut-on coller sans risque dans un outil grand public non validé ?
+    choices:
+      - Un tableau des salaires de l'équipe
+      - Le texte d'une offre commerciale confidentielle
+      - Un article de presse public à résumer
+      - Le dossier médical d'un collaborateur
+    answer: 2
+    explanation: Les données personnelles et les secrets d'affaires ne doivent aller que dans des outils validés ; un contenu public ne pose pas ce problème.
+    section: Les données à ne jamais coller dans un outil non validé
+  - q: Que signifie le principe de minimisation du RGPD ?
+    choices:
+      - Réduire la taille des fichiers
+      - Ne fournir que les données strictement nécessaires à l'objectif
+      - Supprimer toutes les données après une semaine
+      - Utiliser le moins d'outils possible
+    answer: 1
+    explanation: On ne traite que les données nécessaires à une finalité déterminée.
+    section: Le RGPD s'applique aussi à l'IA
+  - q: Selon l'AI Act, la reconnaissance des émotions des salariés sur leur lieu de travail est…
+    choices:
+      - Autorisée sans condition
+      - Un usage à risque minimal
+      - Interdite, sauf raisons médicales ou de sécurité
+      - Soumise à une simple information des salariés
+    answer: 2
+    explanation: Elle fait partie des pratiques interdites (risque inacceptable), sauf raisons médicales ou de sécurité.
+    section: Le règlement européen sur l'IA (AI Act) en bref
+  - q: Un outil d'IA qui trie automatiquement des candidatures relève plutôt…
+    choices:
+      - Du risque minimal
+      - Du haut risque, avec des obligations strictes
+      - D'aucune règle particulière
+      - Du risque limité uniquement
+    answer: 1
+    explanation: Le recrutement et la gestion du personnel figurent parmi les usages à haut risque de l'AI Act.
+    section: Le règlement européen sur l'IA (AI Act) en bref
+  - q: Que demande l'article 4 de l'AI Act aux organisations qui déploient de l'IA ?
+    choices:
+      - D'interdire l'IA générative
+      - De garantir un niveau suffisant de maîtrise de l'IA à leur personnel
+      - De développer leur propre modèle
+      - De publier leur code source
+    answer: 1
+    explanation: L'article 4 impose des mesures de formation adaptées aux connaissances des personnes et au contexte d'usage.
+    section: L'obligation de maîtrise de l'IA (article 4)
+m4:
+  - q: Quelle tâche est un bon premier cas d'usage ?
+    choices:
+      - Rédiger chaque semaine la synthèse des comptes rendus de l'équipe, relue avant diffusion
+      - Sélectionner automatiquement les candidats à recevoir en entretien
+      - Fixer seul les prix de vente
+      - Rédiger un contrat sans relecture juridique
+    answer: 0
+    explanation: Tâche fréquente, textuelle et vérifiable, à faible risque.
+    section: Partir des tâches, pas de la technologie
+  - q: Sur quels trois axes évaluer un cas d'usage ?
+    choices:
+      - Prix, marque, couleur
+      - Valeur, faisabilité, risque
+      - Vitesse, nouveauté, popularité
+      - Nombre de pages, langue, format
+    answer: 1
+    explanation: On commence par les cas à forte valeur, forte faisabilité et faible risque.
+    section: "Évaluer un cas d'usage : valeur, faisabilité, risque"
+  - q: Pourquoi mesurer la situation de départ avant un pilote ?
+    choices:
+      - Pour remplir un formulaire
+      - Pour pouvoir prouver (ou non) le gain obtenu
+      - Pour ralentir le projet
+      - Ce n'est pas utile
+    answer: 1
+    explanation: Sans indicateur de départ, impossible de démontrer le gain de temps ou de qualité.
+    section: "De l'idée à l'essai : un pilote mesurable"
+  - q: Abandonner un pilote qui ne fonctionne pas, c'est…
+    choices:
+      - Un échec à cacher
+      - Un bon résultat : c'est de l'apprentissage
+      - Interdit par l'AI Act
+      - Toujours une erreur de management
+    answer: 1
+    explanation: Décider d'abandonner fait partie de la démarche de pilote mesuré.
+    section: "De l'idée à l'essai : un pilote mesurable"
+  - q: Quel est un piège fréquent ?
+    choices:
+      - Impliquer les personnes qui font la tâche
+      - Commencer par un cas simple
+      - Choisir un cas trop ambitieux en premier
+      - Documenter le pilote
+    answer: 2
+    explanation: Un projet complexe qui échoue décourage tout le monde ; on commence simple.
+    section: Les pièges à éviter
+m5:
+  - q: Pourquoi l'accès à un outil ne suffit-il pas à l'adoption ?
+    choices:
+      - Parce que les outils sont trop chers
+      - Parce qu'il faut faire évoluer des habitudes de travail : sens, compétence, sécurité
+      - Parce que l'IA ne fonctionne pas
+      - Parce que la loi l'interdit
+    answer: 1
+    explanation: L'adoption relève de la conduite du changement, pas seulement de la technique.
+    section: L'adoption est un sujet humain avant d'être technique
+  - q: Quel est le rôle d'un référent IA (« champion ») ?
+    choices:
+      - Contrôler et sanctionner les collègues
+      - Tester des usages, aider ses collègues dans son métier et faire remonter les besoins
+      - Développer des modèles de langage
+      - Signer les contrats avec les éditeurs
+    answer: 1
+    explanation: Le réseau de référents accélère et ancre l'adoption au plus près des métiers.
+    section: Le réseau de référents (« champions »)
+  - q: Que doit préciser une politique d'usage de l'IA ?
+    choices:
+      - Les outils autorisés, les données et usages interdits, les règles de transparence et les contacts
+      - Uniquement la liste des fournisseurs
+      - Le code source des outils
+      - Le salaire des référents
+    answer: 0
+    explanation: Un cadre lisible et appliqué évite à la fois les usages cachés et les risques.
+    section: Un cadre d'usage simple et connu de tous
+  - q: Comment utiliser les indicateurs d'adoption ?
+    choices:
+      - Pour surveiller chaque salarié individuellement
+      - De façon agrégée, pour décider où accompagner
+      - Pour classer les équipes et sanctionner les dernières
+      - Ils ne servent à rien
+    answer: 1
+    explanation: Les indicateurs guident l'accompagnement ; ils s'analysent de façon agrégée.
+    section: Mesurer l'adoption et la valeur
+  - q: Quelle est la bonne séquence de déploiement ?
+    choices:
+      - Généraliser, puis former, puis cadrer
+      - Cadrer, former, expérimenter, généraliser
+      - Expérimenter sans cadre, puis interdire
+      - Acheter un outil, puis attendre
+    answer: 1
+    explanation: Cadrer, former, tester, mesurer, puis recommencer avec de nouveaux cas.
+    section: Une feuille de route en quatre étapes

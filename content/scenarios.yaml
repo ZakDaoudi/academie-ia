@@ -1,0 +1,49 @@
+# Scénarios de l'atelier « Bien formuler ses demandes ». Le participant rédige une demande
+# (prompt) ; elle est évaluée sur 5 critères (rôle, contexte, tâche, contraintes, format).
+# « attendus » guide le juge : éléments qu'une bonne demande devrait contenir.
+- id: mail-retard
+  title: Courriel à un client pour un retard de livraison
+  situation: >-
+    Vous travaillez au service client d'une PME qui fabrique des pièces mécaniques. Une commande
+    attendue par un client industriel a trois semaines de retard à cause d'un fournisseur. Vous
+    voulez que l'IA rédige le courriel au client.
+  attendus:
+    - préciser le rôle (service client) et le destinataire (client industriel)
+    - donner le contexte du retard et sa cause
+    - demander une solution ou un geste concret sans promettre de date ferme
+    - fixer le ton (professionnel, empathique) et une longueur
+    - demander un format (objet + corps du courriel)
+- id: synthese-reunion
+  title: Synthèse d'une réunion de projet
+  situation: >-
+    Vous avez pris des notes brutes pendant une réunion de lancement de projet (participants,
+    décisions, points ouverts). Vous voulez que l'IA en tire un compte rendu à diffuser à
+    l'équipe. Les notes ne contiennent pas de données sensibles.
+  attendus:
+    - indiquer le type de réunion et le public du compte rendu
+    - demander de s'appuyer uniquement sur les notes fournies, sans inventer
+    - demander de distinguer décisions, actions (avec responsable et échéance) et points ouverts
+    - fixer une longueur ou un niveau de détail
+    - demander un format structuré (titres, liste, tableau des actions)
+- id: plan-formation
+  title: Plan d'une formation d'une demi-journée
+  situation: >-
+    Vous devez animer une demi-journée de sensibilisation à la cybersécurité pour des
+    collaborateurs non techniques d'une collectivité. Vous voulez que l'IA vous propose un plan.
+  attendus:
+    - préciser le public (non technique, collectivité) et son niveau
+    - indiquer la durée (une demi-journée) et l'objectif pédagogique
+    - demander des activités concrètes et interactives, pas seulement des exposés
+    - fixer des contraintes (minutage, matériel disponible, pas de jargon)
+    - demander un format (tableau horaire : séquence, durée, objectif, activité)
+- id: analyse-avis
+  title: Analyse d'avis clients
+  situation: >-
+    Vous disposez d'une cinquantaine d'avis clients anonymes sur un nouveau service. Vous voulez
+    que l'IA en dégage les thèmes principaux pour préparer une réunion d'amélioration.
+  attendus:
+    - expliquer l'objectif (préparer une réunion d'amélioration) et le contexte du service
+    - demander de regrouper les avis par thèmes, positifs et négatifs
+    - demander de quantifier approximativement chaque thème et de citer des exemples d'avis
+    - demander de ne pas inventer de thème absent des avis
+    - demander un format (tableau thème / fréquence / exemples / piste d'action)

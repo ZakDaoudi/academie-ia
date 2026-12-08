@@ -1,0 +1,20 @@
+# Port publié sur 127.0.0.1 uniquement : sur le serveur, Apache (reverse proxy + HTTPS)
+# expose le service. Docker contourne le pare-feu : ne jamais publier sur 0.0.0.0.
+services:
+  api:
+    image: ${API_IMAGE:-academie-ia:local}
+    build:
+      context: .
+      target: api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      GIT_SHA: ${GIT_SHA:-local}
+    volumes:
+      - academiedata:/home/app/data
+    ports:
+      - "127.0.0.1:${API_PORT:-8200}:8000"
+    mem_limit: 384m
+
+volumes:
+  academiedata:

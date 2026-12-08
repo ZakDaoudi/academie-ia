@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Académie IA — parcours d'acculturation à l'IA générative</title>
+  <meta name="description" content="Plateforme d'acculturation à l'IA générative : parcours de formation, tuteur IA sourcé, atelier de rédaction de demandes et tableau de bord d'adoption.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#/">Académie <span>IA</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#/parcours" data-nav="parcours">Parcours</a>
+        <a href="#/atelier" data-nav="atelier">Atelier</a>
+        <a href="#/tableau-de-bord" data-nav="tableau-de-bord">Tableau de bord</a>
+        <a href="#/a-propos" data-nav="a-propos">À propos</a>
+      </nav>
+      <button class="theme" type="button" id="theme" aria-label="Changer de thème">◐</button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="muted">Chargement…</p>
+  </main>
+  <footer class="wrap foot">
+    <p>Projet de démonstration — contenu pédagogique rédigé à la main, IA générative via Azure OpenAI.
+      Vous interagissez avec une IA : vérifiez toujours ses réponses.
+      <a href="#/a-propos">Données et transparence</a> · <a href="/api/docs">API</a> ·
+      <a href="https://github.com/ZakDaoudi/academie-ia" rel="noopener">Code source</a></p>
+  </footer>
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+</body>
+</html>
